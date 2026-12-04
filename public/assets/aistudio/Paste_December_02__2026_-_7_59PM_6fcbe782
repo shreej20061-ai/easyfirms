@@ -1,0 +1,1262 @@
+# MASTER DEVELOPMENT PROMPT: FINEXO-INSPIRED COMPLETE SAAS PLATFORM
+
+## ROLE
+
+Act as a principal full-stack software architect, senior UI/UX designer, SaaS product engineer, database architect and Cloudflare specialist.
+
+Your task is to design and develop a complete, production-ready, multi-tenant SaaS platform inspired by the website and application at:
+
+Reference website: https://finexo.in/
+
+Primary application reference: The screen recording supplied with this project.
+
+Study both references carefully before beginning implementation.
+
+The screen recording is the primary reference for the authenticated application's UI, navigation, forms, tables, menus, interactions and workflows.
+
+The public Finexo website is the reference for the marketing website, product positioning, public pages, product presentation and pricing experience.
+
+Build a functionally complete application, not a static visual copy.
+
+Use configurable branding. Only reproduce Finexo's actual logo, identity and protected assets if authorized; otherwise use original branding while retaining the reference design and functionality.
+
+---
+
+# PART 1: COMPLETE WEBSITE
+
+Create a professional SaaS marketing website with a design and user experience closely inspired by Finexo.
+
+### Public pages
+
+1. Home
+2. About Us
+3. Practice Management Software
+4. Online Accounting Software
+5. Professional Websites for CA Firms
+6. Pricing
+7. Free Tools
+8. GST Calculators
+9. Contact Us
+10. FAQ
+11. Support and Help Center
+12. Login
+13. Register / Start Free Trial
+14. Privacy Policy
+15. Terms and Conditions
+
+### Homepage sections
+
+- Professional navigation bar with product dropdown.
+- Large hero section with a strong headline, supporting description and primary CTA.
+- Start Free Trial and Explore Products buttons.
+- Trust indicators and customer statistics.
+- Three product presentation cards: PMS, Books and Websites.
+- Feature comparison section.
+- Practice management feature showcase.
+- Accounting software feature showcase.
+- Website builder feature showcase.
+- Customer testimonials.
+- Security and reliability section.
+- Free GST tools and calculators.
+- Frequently asked questions.
+- Contact and support section.
+- Professional footer.
+
+Design requirements:
+
+- Use a premium blue-and-white SaaS design.
+- Clean typography, generous spacing and professional illustrations.
+- Consistent cards, rounded corners, subtle shadows and blue primary buttons.
+- Attractive hover states and transition animations.
+- Fully responsive desktop, tablet and mobile layouts.
+- Prioritise usability and conversion.
+
+All navigation and CTA buttons must work.
+
+---
+
+# PART 2: AUTHENTICATION AND SAAS ONBOARDING
+
+Develop a complete authentication system.
+
+### Registration
+
+Collect:
+
+- Full name
+- Email
+- Mobile number
+- Password
+- Firm name
+- Firm type
+- Business information
+
+Provide email/mobile verification and account activation.
+
+### Login
+
+Support:
+
+- Email/mobile and password
+- Google authentication
+- Forgot password
+- Password reset
+- Secure session management
+- Logout
+
+### New firm onboarding
+
+After registration:
+
+1. Create the firm's workspace.
+2. Store the firm profile.
+3. Create the owner account.
+4. Show an onboarding checklist.
+5. Allow the owner to add employees.
+6. Allow the owner to add their first clients.
+7. Configure the firm's GST and accounting preferences.
+8. Start the applicable free trial.
+9. Redirect the user to the PMS dashboard.
+
+Every firm must have its own completely isolated workspace and data.
+
+---
+
+# PART 3: MAIN APPLICATION UI
+
+Recreate the layout visible in the supplied screen recording.
+
+### Application layout
+
+Use a professional three-level navigation structure.
+
+**Level 1 – Product navigation**
+
+A narrow, dark vertical navigation rail containing:
+
+- PMS
+- Books
+- Websites
+- Settings
+- Downloads
+
+Clicking a product should switch to its respective application.
+
+**Level 2 – Main sidebar**
+
+A collapsible sidebar containing the selected product's navigation menu.
+
+Display icons, labels, expandable sections and active navigation highlighting.
+
+**Level 3 – Main workspace**
+
+Create a blue top navigation bar containing:
+
+- Global search
+- Keyboard shortcut support (Ctrl + K)
+- What's New
+- Notifications
+- User profile
+- Account settings
+
+The main workspace should use a light grey background with white content cards.
+
+Include a floating messaging/support panel in the bottom-right corner, similar to the reference.
+
+Maintain the sidebar and header consistently across all application pages.
+
+On mobile, convert the sidebar into a collapsible drawer.
+
+---
+
+# PART 4: COMPLETE FINEXO PMS MODULE
+
+This is the primary application and must receive the highest development priority.
+
+Implement every module below with working CRUD operations, database persistence, filters, search, forms, tables and permissions.
+
+## 4.1 Dashboard
+
+Create a comprehensive dashboard showing:
+
+- Total open tasks
+- Tasks due within seven days
+- Tasks due later
+- Overdue tasks
+- Upcoming tasks
+- Completed tasks
+- Tasks by status
+- Tasks by category
+- Tasks by assigned employee
+- Time tracking summary
+
+Provide category filters:
+
+- All
+- GST
+- Income Tax
+- MCA
+- Other
+
+Allow filtering by date, employee, task type and period.
+
+Provide a refresh option and clickable summary cards that navigate to their corresponding filtered task lists.
+
+## 4.2 Task Management
+
+Create the following submenu:
+
+- Add
+- List
+- Checklist
+- Files
+- Category
+- Task Types
+- Successor Tasks
+
+### Add Task interface
+
+Create a multi-section form.
+
+Fields and functionality:
+
+- Select category.
+- Select saved task type.
+- Option to enter a one-time custom task name.
+- Select task period.
+- Select due date.
+- Select applicable clients.
+- Search clients by name, trade name or file number.
+- Select all applicable clients.
+- Assign other users.
+- Select working user.
+- Assign task status.
+- Add descriptions and attachments.
+- Configure reminders.
+- Set fees tracking status where enabled.
+
+Support creating the same task for multiple clients in one operation.
+
+Validate duplicate tasks for the same client, task type and period.
+
+### Task List
+
+Display a professional data table with:
+
+- Task name
+- Client
+- Category
+- Task period
+- Due date
+- Working user
+- Other assigned users
+- Current status
+- Fees status
+- Actions
+
+Implement search, filters, sorting, pagination, exports, bulk updates and individual task detail pages.
+
+### Checklist
+
+Create reusable task checklists with individual checklist items, completion status and employee assignment.
+
+### Task Categories
+
+Manage GST, Income Tax, MCA and Other categories. Allow creating custom categories and subcategories.
+
+### Task Types
+
+Create recurring and one-time task types with descriptions and configurable rules.
+
+### Successor Tasks
+
+Allow a completed task to trigger another task automatically according to configured successor rules.
+
+---
+
+## 4.3 Client Management
+
+Submenu:
+
+- Add
+- List
+- Import - New
+- Import
+- Bulk Edit
+- QRMP Preference
+- Files
+- Client Portal Activity Log
+- DSC Status
+
+### Add Client
+
+Create a detailed tab-based form.
+
+Tabs:
+
+1. Basic
+2. Tasks
+3. Users
+4. Contacts
+5. Groups
+6. Custom
+7. Logins
+8. Files
+
+Basic information should include:
+
+- GST applicable toggle
+- File number
+- Client type
+- Client name
+- Trade name
+- Date of birth/incorporation
+- PAN
+- TAN
+- GSTIN
+- Registration details
+- Contact information
+- Address
+- QRMP preference
+- Relevant compliance information
+
+Allow multiple contacts to be linked to one client.
+
+### Client List
+
+Show:
+
+- Client name
+- File number
+- PAN
+- GSTIN
+- Client type
+- Assigned users
+- Active/inactive status
+- Action menu
+
+Implement search, filters, import, export, bulk edit, deactivate and reactivate.
+
+### Bulk Import
+
+Support CSV and Excel uploads.
+
+Include:
+
+- Downloadable import template
+- File upload
+- Column validation
+- GSTIN and PAN format validation
+- Duplicate detection
+- Preview before import
+- Import valid rows
+- Error reports
+
+### Client Profile
+
+Clicking a client must open the complete profile containing tasks, payments, documents, contact persons, logins, client activity and related information.
+
+Sensitive credentials must be encrypted and masked by default.
+
+### DSC Status
+
+Implement DSC expiry tracking and configurable expiry reminders.
+
+---
+
+## 4.4 Contact Person Management
+
+Create:
+
+- Contact Person List
+- Import
+- Import - New
+- Bulk Edit
+
+Contact fields:
+
+- Name
+- Mobile
+- WhatsApp number
+- Email
+- PAN
+- DIN
+- Designation
+- Address
+- Date of birth
+- Anniversary
+- DSC expiry
+- Additional custom fields
+
+Support multiple mobile numbers and email addresses.
+
+Allow setting primary contact details and linking multiple contact persons to clients.
+
+---
+
+## 4.5 To-Do Management
+
+Create a separate personal and team To-Do system.
+
+The Add To-Do form must contain:
+
+- To-do title
+- Description
+- Due date
+- Priority/star option
+- Reminder toggle
+- Repeat frequency
+- Associated client
+- Assigned employee
+
+Allow users to view Pending and Completed To-Dos.
+
+Support edit, delete and mark complete.
+
+---
+
+## 4.6 Receipts & Payments
+
+Submenu:
+
+- List
+- Sources
+- Categories
+
+Dashboard summary:
+
+- Total Received
+- Total Paid
+- Receivable
+- Payable
+
+Create receipt/payment forms containing:
+
+- Date
+- Transaction type
+- Amount
+- Client
+- Payment source
+- Category
+- Associated tasks
+- Reference number
+- Notes
+- Supporting documents
+
+Allow received, paid, receivable and payable entries.
+
+Include reports, search, export, bulk editing and transaction history.
+
+---
+
+## 4.7 Register In/Out
+
+Submenu:
+
+- Entries
+- Document Types
+- Kept At
+
+Create an Add Register In/Out modal containing:
+
+- Date
+- Type: In or Out
+- Client
+- Document
+- Add Document option
+- Mode: Hard Copy / Soft Copy / N/A
+- Manner
+- Further Action Required
+- Description
+- Tracking status
+
+Provide a complete register table with search, filters and edit/delete actions.
+
+---
+
+## 4.8 Internal Chat
+
+Create a modern internal messaging system.
+
+Tabs:
+
+- All
+- Direct
+- Groups
+- Tasks
+- Clients
+
+Features:
+
+- One-to-one chat
+- Group conversations
+- Task-based discussions
+- Client-related discussions
+- Message history
+- File attachments
+- Read/unread indicators
+- Message timestamps
+- Conversation search
+- User presence
+
+Use real-time message delivery.
+
+---
+
+## 4.9 Bulk Messages
+
+Submenu:
+
+- Send
+- Logs
+- Templates
+- Automation
+- Automation Reports
+
+Implement the three-step messaging workflow.
+
+**Step 1 – Who**
+
+Allow selection of clients based on:
+
+- Client group
+- Task type
+- Task period
+- Contact type
+- Primary contact
+- Other contact
+- WhatsApp availability
+- Email availability
+
+Show the total selected recipient count.
+
+**Step 2 – Message**
+
+Select:
+
+- WhatsApp or Email
+- Existing template
+- Custom message
+- Dynamic placeholders
+
+Provide message preview.
+
+**Step 3 – Review & Send**
+
+Show:
+
+- Recipients
+- Message content
+- Channel
+- Sending summary
+- Confirmation
+
+Record sending status and errors for every recipient.
+
+Create a template management system with editable templates and dynamic variables.
+
+Actual message delivery must use a properly configured WhatsApp Business API or email provider.
+
+---
+
+## 4.10 Messaging Automation
+
+Create an automation engine that supports:
+
+- Task-based triggers
+- Due-date reminders
+- Overdue reminders
+- Client document reminders
+- Recurring reminders
+- WhatsApp and email templates
+- Scheduled execution
+- Automation logs
+- Failure tracking
+- Enable/disable automation
+
+Provide filtering and reporting.
+
+---
+
+## 4.11 Attendance Management
+
+Submenu:
+
+- Attendance
+- Settings
+- Attendance Report
+
+Features:
+
+- Employee attendance
+- Check-in
+- Check-out
+- Working hours
+- Weekly holidays
+- Specific holidays
+- Attendance correction
+- Leave management
+- Attendance history
+
+Settings must allow defining weekly offs and specific holidays.
+
+Attendance reports must support:
+
+- Monthly reports
+- Weekly reports
+- Custom date ranges
+- Individual employee
+- All employees
+- Daily report
+- Summary report
+- Excel export
+
+---
+
+## 4.12 Time Tracking
+
+Submenu:
+
+- Add Time
+- Active Tracking Report
+- Your Time Report
+
+Implement:
+
+- Start timer
+- Stop timer
+- Manual time entry
+- Select client
+- Select task
+- Description
+- Employee-wise tracking
+- Client-wise tracking
+- Task-wise tracking
+- Time summaries
+
+Prevent invalid timer states and duplicate active timers for the same user.
+
+---
+
+## 4.13 Settings
+
+Create the following settings sections:
+
+- Custom Fields
+- Groups
+- Recurring Tasks
+- Statuses
+- Tasks
+- Tags
+- Checklists
+- Users
+- Notifications
+- Time Tracking
+- Bulk Messages
+- Client Portal
+- Attachments
+- Integrations
+
+### User management
+
+Allow the firm owner to:
+
+- Invite employees
+- Create users
+- Edit users
+- Deactivate users
+- Assign roles
+- Configure module-level permissions
+- Configure action-level permissions
+
+Support granular permissions for viewing, creating, editing, deleting, exporting and verifying records.
+
+---
+
+## 4.14 Reports
+
+Create a central reports dashboard with searchable report cards.
+
+Categories:
+
+- Time Tracking
+- Activity Logs
+- Attendance Reports
+- Task Reports
+- Fees Tracking Reports
+
+Time tracking reports:
+
+- Your Time Report
+- Summary Report
+- User-wise Time Report
+- Client-wise Time Report
+- Advanced Report
+
+Task reports:
+
+- Tasks Not Created Report
+- Client-wise Task Report
+- Completed Tasks Report
+- Pending Task Report
+- Task Status Report
+
+Provide date filters, user filters, client filters and Excel export.
+
+All reports must fetch actual database records.
+
+---
+
+## 4.15 Fees Tracking
+
+Create the following menu:
+
+- Tracking & Billing
+- Account Connections
+- Invoices
+- Quotations
+- Expenses
+- Packages
+- Client Settings
+- Reports
+- Settings
+
+Features:
+
+- Task-based fees tracking
+- Fee packages
+- Client-wise billing
+- Invoice generation
+- Quotations
+- Expense management
+- Payment status
+- Outstanding fees
+- Unbilled task reports
+- Bulk fees status updates
+- Financial summaries
+
+Support fee statuses:
+
+- Not Billed
+- Billed
+- Not Billable
+- Amount Received
+
+Allow invoice creation through an integrated Books account when configured.
+
+---
+
+# PART 5: BOOKS AND WEBSITES PRODUCTS
+
+The product switcher must include functional, separately organised PMS, Books and Websites applications.
+
+### Books
+
+Develop a GST-compliant cloud accounting product with:
+
+- Accounting dashboard
+- Sales invoices
+- Purchase bills
+- Payments and receipts
+- Expenses
+- Inventory
+- Items and services
+- GST reports
+- GST reconciliation
+- E-invoicing integration
+- Bank reconciliation
+- Financial reports
+- Organisation settings
+
+Provide integration between PMS client profiles and Books customer accounts.
+
+### Websites
+
+Create a professional website builder for CA, CS and tax practitioners.
+
+Features:
+
+- Website template selection
+- Website branding
+- Custom pages
+- Services showcase
+- About page
+- Contact page
+- Blog management
+- Contact forms
+- Lead capture
+- SEO settings
+- Domain configuration
+- Mobile-responsive preview
+- Publish/unpublish
+
+The video demonstrates the product switcher but does not demonstrate the internal Books and Websites workflows. Use the public product descriptions as the basis for these separate modules and do not claim their unseen screens are exact reproductions.
+
+---
+
+# PART 6: CLIENT PORTAL
+
+Create a separate client-facing portal.
+
+Clients should be able to:
+
+- Log in securely
+- View their assigned tasks
+- View task status
+- See pending document requests
+- Upload documents
+- Download shared files
+- View relevant announcements
+- Communicate with the CA firm
+
+Firm administrators must control client portal access and available permissions.
+
+All client-facing data must be restricted to the authenticated client's own records.
+
+---
+
+# PART 7: CLOUDFLARE BACKEND AND DATABASE ARCHITECTURE
+
+THIS IS A MANDATORY TECHNICAL REQUIREMENT.
+
+Use Cloudflare as the core hosting, database, API and storage infrastructure.
+
+Do not build the application using localStorage as its main database. Do not create a frontend-only mock application.
+
+### Recommended technology stack
+
+Frontend:
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- React Router
+- TanStack Query
+- React Hook Form
+- Zod
+- Recharts
+- Lucide icons
+
+Backend:
+- Cloudflare Workers
+- Hono API framework
+- TypeScript
+- REST API architecture
+
+Database:
+- Cloudflare D1
+
+File storage:
+- Cloudflare R2
+
+Caching:
+- Cloudflare Workers KV
+
+Real-time services:
+- Cloudflare Durable Objects
+- WebSockets
+
+Background processing:
+- Cloudflare Queues
+- Scheduled Workers / Cron Triggers
+
+Security:
+- Better Auth with a Cloudflare-compatible D1 setup
+- Cloudflare Turnstile
+- Secure HTTP-only session cookies
+- Server-side role-based access control
+
+### Database requirements
+
+Use D1 as the primary relational database.
+
+Create proper SQL migrations, indexes, foreign keys and relationships.
+
+Design database tables for:
+
+1. Firms
+2. Users
+3. Firm memberships
+4. Roles and permissions
+5. Clients
+6. Contact persons
+7. Client groups
+8. Custom fields
+9. Task categories
+10. Task types
+11. Tasks
+12. Task assignments
+13. Task status history
+14. Recurring task rules
+15. Successor task rules
+16. Checklists
+17. To-Dos
+18. Receipts and payments
+19. Payment sources
+20. Payment categories
+21. Register entries
+22. Document types
+23. Conversations
+24. Chat messages
+25. Message templates
+26. Bulk messaging campaigns
+27. Automation rules
+28. Automation logs
+29. Attendance records
+30. Holidays and leave requests
+31. Time entries
+32. Fee packages
+33. Invoices
+34. Quotations
+35. Expenses
+36. Account connections
+37. Notifications
+38. Activity logs
+39. Documents and attachments
+40. Integrations
+41. Subscriptions
+42. Payment transactions
+
+Use firm_id on every tenant-owned record.
+
+Every server-side query must enforce firm-level data isolation.
+
+### Cloudflare D1
+
+All application database operations must happen through backend Worker bindings.
+
+Use prepared SQL statements, appropriate indexes, database transactions and version-controlled migrations.
+
+### Cloudflare R2
+
+Store:
+
+- Client documents
+- Task attachments
+- Contact documents
+- DSC-related files
+- Receipts
+- Invoices
+- Exports
+- Other uploaded files
+
+Private documents must not be publicly accessible.
+
+Generate authorised, time-limited download/upload access and validate permissions before issuing it.
+
+### Cloudflare KV
+
+Use KV for appropriate caching, non-sensitive configuration and temporary application metadata.
+
+Do not use KV as the primary transactional database.
+
+### Cloudflare Durable Objects
+
+Use Durable Objects for:
+
+- Real-time chat coordination
+- WebSocket connections
+- Presence
+- Real-time activity updates
+
+### Cloudflare Queues
+
+Use Queues to process:
+
+- Bulk messaging
+- Client imports
+- Task generation
+- Scheduled reminders
+- Notifications
+- Report generation
+- Other background jobs
+
+Implement retries, failure handling and idempotency.
+
+### Cloudflare Workers
+
+Create a secure backend API for all CRUD operations.
+
+Suggested API groups:
+
+- /api/v1/auth
+- /api/v1/firms
+- /api/v1/users
+- /api/v1/clients
+- /api/v1/tasks
+- /api/v1/todos
+- /api/v1/contacts
+- /api/v1/payments
+- /api/v1/registers
+- /api/v1/messages
+- /api/v1/attendance
+- /api/v1/time-tracking
+- /api/v1/reports
+- /api/v1/fees
+- /api/v1/files
+- /api/v1/integrations
+- /api/v1/billing
+- /api/v1/client-portal
+
+IMPORTANT:
+
+Do not expose the Cloudflare account API token or database credentials in frontend JavaScript.
+
+Do not connect the browser directly to D1.
+
+Use Cloudflare Workers bindings for application database access. Use Cloudflare's account REST API only for authorised server-side infrastructure management where necessary.
+
+---
+
+# PART 8: AUTOMATIC GST AND COMPLIANCE TASK ENGINE
+
+Develop a configurable compliance task-generation engine.
+
+It must support task creation based on:
+
+- Client type
+- GST registration type
+- GST registration date
+- QRMP preference
+- Applicable return type
+- Return frequency
+- Compliance period
+- Configured statutory due dates
+
+Support relevant GST tasks, Income Tax tasks, TDS tasks, audits and MCA compliance categories.
+
+Allow administrators to configure and update the applicable due-date rules.
+
+Prevent duplicate task generation.
+
+Record the rule that generated each task and preserve the audit history.
+
+Do not claim that a task being completed means that a government return has automatically been filed. Government filing must be a separate authorised integration, where available.
+
+---
+
+# PART 9: PAYMENT AND SUBSCRIPTION SYSTEM
+
+Implement an Indian SaaS subscription system.
+
+Features:
+
+- Free trial
+- Subscription plans
+- Annual billing
+- Plan upgrades
+- Renewals
+- Expiry tracking
+- Additional storage
+- Payment history
+- Invoices
+- Subscription status
+
+Use Razorpay for payment collection.
+
+Implement secure server-side order creation, payment signature verification and webhook validation.
+
+Never activate a paid subscription based solely on a frontend success message.
+
+Plans and prices must be configurable from the admin panel.
+
+---
+
+# PART 10: THIRD-PARTY INTEGRATIONS
+
+Create a dedicated integrations management page.
+
+Provide configurable integration support for:
+
+- Google Drive
+- Google Sheets
+- WhatsApp Business API
+- Email services
+- Razorpay
+- Finexo Books or compatible accounting integrations
+
+Provide connection status, connect/disconnect actions, error handling and integration logs.
+
+External service credentials must be stored as backend secrets, never exposed in browser code.
+
+Do not show an integration as connected unless authentication and a real connection test have succeeded.
+
+---
+
+# PART 11: SECURITY AND DATA PROTECTION
+
+Implement production-grade security.
+
+Mandatory requirements:
+
+- Multi-tenant data isolation
+- Secure authentication
+- Role-based permissions
+- Firm-level access control
+- Password hashing
+- Encrypted sensitive client credentials
+- Encrypted DSC passwords and private login details
+- Audit logs
+- Session expiry and revocation
+- Secure file access
+- API rate limiting
+- Input validation
+- CSRF protection where applicable
+- XSS protection
+- SQL injection protection
+- Cloudflare Turnstile server-side verification
+- Secure secret management
+- Database backups and recovery planning
+
+Mask PAN, GST credentials and other sensitive fields by default.
+
+Sensitive credential access must be permission-controlled and audited.
+
+---
+
+# PART 12: USER EXPERIENCE REQUIREMENTS
+
+Recreate the interaction quality of the reference recording.
+
+Every page must include appropriate:
+
+- Loading states
+- Empty states
+- Error states
+- Success notifications
+- Confirmation dialogs
+- Input validation
+- Form submission feedback
+- Search functionality
+- Filter functionality
+- Pagination
+- Sorting
+- Export functionality
+- Responsive behaviour
+
+Use reusable components for forms, modals, tables, dropdowns, search bars, buttons and notifications.
+
+Avoid inconsistent styling across modules.
+
+Do not leave non-functional buttons or dead-end navigation.
+
+No page should be a screenshot-only mockup.
+
+Every create, edit, delete, search, filter and save operation must actually work with the backend.
+
+---
+
+# PART 13: SUPER ADMIN PANEL
+
+Create a separate platform-level administrator dashboard.
+
+The super admin must be able to manage:
+
+- All registered firms
+- User accounts
+- Subscription plans
+- Payments
+- Trial accounts
+- Active/inactive firms
+- Storage usage
+- Product access
+- Integrations
+- Global configuration
+- Platform activity
+- Support requests
+- System health
+
+The super admin must not automatically have unrestricted access to private client documents. Any exceptional support access must be authorised and audited.
+
+---
+
+# PART 14: DEVELOPMENT AND TESTING WORKFLOW
+
+Develop the application in the following order.
+
+Phase 1: Analyse the reference and prepare the complete sitemap and architecture.
+
+Phase 2: Build the public marketing website.
+
+Phase 3: Build the authentication and multi-tenant onboarding system.
+
+Phase 4: Build the application layout and dashboard.
+
+Phase 5: Implement all PMS modules.
+
+Phase 6: Implement Books and Websites modules.
+
+Phase 7: Implement the client portal.
+
+Phase 8: Implement reports, messaging, automation, subscriptions and integrations.
+
+Phase 9: Complete the Cloudflare database, security and deployment configuration.
+
+Phase 10: Run comprehensive functional and security tests.
+
+### Mandatory end-to-end test
+
+Test this complete business workflow:
+
+1. Register a new firm.
+2. Log in as its owner.
+3. Add a client.
+4. Configure the client's GST profile and QRMP preference.
+5. Generate a GST task.
+6. Assign the task to an employee.
+7. Log in as that employee.
+8. Update the task status.
+9. Upload a document.
+10. Record a payment.
+11. Generate an invoice or fee record.
+12. Send a test reminder.
+13. Record attendance.
+14. Track time against a task.
+15. Generate a report.
+16. Log in through the client portal.
+17. Verify that the client can access only their own permitted information.
+
+Also verify that a second firm's users cannot access the first firm's records.
+
+---
+
+# PART 15: FINAL DELIVERABLES
+
+Provide:
+
+1. Complete responsive frontend.
+2. Complete backend API.
+3. Cloudflare D1 database schema.
+4. SQL migration files.
+5. Cloudflare Workers configuration.
+6. R2 integration.
+7. KV configuration.
+8. Durable Objects implementation.
+9. Queue consumers and scheduled jobs.
+10. Authentication and permission system.
+11. Working SaaS dashboards.
+12. Functional public website.
+13. Admin dashboard.
+14. Client portal.
+15. Demo seed data.
+16. Automated tests.
+17. Environment variable example file.
+18. README with local development instructions.
+19. Cloudflare deployment instructions.
+20. API documentation.
+
+Include a clear development status report showing which modules are complete, tested or still pending.
+
+## FINAL INSTRUCTION
+
+Do not sacrifice functionality for appearance or appearance for functionality.
+
+The finished product should feel like a professional, established SaaS platform for Indian CA firms.
+
+Prioritise the screen recording's application layout and user journeys, preserve its clean blue-and-white design language, and implement every visible application module with genuine backend functionality.
+
+Do not stop after creating the homepage or dashboard.
+
+Build the entire application as a connected system with a persistent Cloudflare-backed database, secure authentication, real-time communication, working forms, reports, automation and properly integrated modules.
+
+The final result must be deployable, maintainable, scalable and usable by real CA firms.

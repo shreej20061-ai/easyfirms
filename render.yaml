@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: easyfirms-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        value: https://easyfirm.rf.gd
+      - key: PUBLIC_FRONTEND_URL
+        value: https://easyfirm.rf.gd
+      - key: STRICT_CLOUD_PERSISTENCE
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CREDENTIAL_ENCRYPTION_KEY
+        generateValue: true
+      - key: SUPERADMIN_PASSWORD
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: TRIGIS_ENDPOINT
+        value: https://t3.storage.dev
+      - key: TRIGIS_ACCESS_KEY_ID
+        sync: false
+      - key: TRIGIS_SECRET_ACCESS_KEY
+        sync: false
+      - key: TRIGIS_BUCKET
+        sync: false
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET_NAME
+        sync: false
