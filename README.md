@@ -57,7 +57,7 @@ The repository includes a complete Cloudflare deployment configuration in `/clou
 InfinityFree only serves static files and PHP (`htdocs/`), so the Node.js backend (`server.ts`) runs on Render or Koyeb free tier while your built React SPA lives on InfinityFree:
 
 1. **Deploy the Node.js Backend (Render or Koyeb Free Tier)**:
-   - Connect this repository on Render (uses `render.yaml`) or Koyeb with Build Command `npm install && npm run build` and Start Command `npm start`.
+   - Connect this repository on Render (uses `render.yaml`) or Koyeb with Build Command `npm install` and Start Command `npm start`.
    - Set environment variables:
      - `NODE_ENV=production`
      - `ALLOWED_ORIGINS=https://easyfirm.rf.gd`

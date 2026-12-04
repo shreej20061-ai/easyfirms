@@ -253,7 +253,12 @@ async function start() {
         const seoHtml = injectSeoIntoHtml(template, req.originalUrl, resolvePublicOrigin(req));
         return res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(seoHtml);
       }
-      return res.status(404).send('Build output missing');
+      return res.status(200).json({
+        ok: true,
+        service: 'EASYFIRMS API',
+        mode: 'api-only',
+        frontend: process.env.PUBLIC_FRONTEND_URL || null,
+      });
     });
   }
 
