@@ -52,26 +52,26 @@ The repository includes a complete Cloudflare deployment configuration in `/clou
 
 ---
 
-## InfinityFree (`easyfirm.rf.gd`) + Render / Koyeb Split Deployment
+## InfinityFree (`.rf.gd`) + Railway Backend-Only Split Deployment
 
-InfinityFree only serves static files and PHP (`htdocs/`), so the Node.js backend (`server.ts`) runs on Render or Koyeb free tier while your built React SPA lives on InfinityFree:
+InfinityFree only serves static files and PHP (`htdocs/`), so the Node.js backend (`server.ts`) runs in API-only mode on **Railway** while the static React SPA runs on **`.rf.gd`**:
 
-1. **Deploy the Node.js Backend (Render or Koyeb Free Tier)**:
-   - Connect this repository on Render (uses `render.yaml`) or Koyeb with Build Command `npm install` and Start Command `npm start`.
-   - Set environment variables:
+1. **Configure Railway as Backend-Only (`https://easyfirms-production.up.railway.app`)**:
+   - The repo includes `railway.json` (`buildCommand: npm install --legacy-peer-deps`, `startCommand: npm start`).
+   - In Railway -> **Variables**, add:
      - `NODE_ENV=production`
-     - `ALLOWED_ORIGINS=https://easyfirm.rf.gd`
+     - `API_ONLY=true`
+     - `ALLOWED_ORIGINS=https://easyfirm.rf.gd,https://easyfirms.rf.gd`
      - `PUBLIC_FRONTEND_URL=https://easyfirm.rf.gd`
-     - `APP_URL=https://your-backend.onrender.com` (your live Render/Koyeb URL)
+     - `APP_URL=https://easyfirms-production.up.railway.app`
      - `SESSION_SECRET`, `CREDENTIAL_ENCRYPTION_KEY`, `SUPERADMIN_PASSWORD`
-     - Cloud DB keys: `TRIGIS_ENDPOINT`, `TRIGIS_ACCESS_KEY_ID`, `TRIGIS_SECRET_ACCESS_KEY`, `TRIGIS_BUCKET`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `STRICT_CLOUD_PERSISTENCE=true`
-2. **Build the Frontend for InfinityFree**:
-   ```bash
-   VITE_API_BASE_URL=https://your-backend.onrender.com npm run build
-   ```
-3. **Upload to InfinityFree (`easyfirm.rf.gd`)**:
-   - In InfinityFree Dashboard -> **SSL Certificates**, issue a free SSL certificate for `easyfirm.rf.gd` (once the 72-hour DNS notice finishes propagating).
-   - Open **File Manager** -> `/htdocs/`, remove the default welcome placeholder files, and upload **all contents** inside `dist/` (including `index.html`, `assets/`, `src/`, `favicon.ico`, and the hidden `.htaccess` file).
+     - Cloud DB keys (`TRIGIS_*` / `R2_*`) + `STRICT_CLOUD_PERSISTENCE=true` (once keys are added).
+2. **Build the Static Frontend (`dist/`)**:
+   - **Option A (No local Node.js needed)**: Push to `main` on GitHub -> open **Actions -> Build InfinityFree Frontend (dist)** -> download the **`infinityfree-dist`** ZIP artifact.
+   - **Option B (Local PC)**: Run `npm install && npm run build:infinityfree`.
+3. **Upload to InfinityFree (`/htdocs/`)**:
+   - Enable Free SSL under **SSL Certificates** for your `.rf.gd` subdomain.
+   - Upload **all contents** inside `dist/` (including hidden `.htaccess`, `index.html`, `favicon.ico`, `assets/`, and `src/`) into `/htdocs/` via FileZilla or File Manager.
 
 ---
 

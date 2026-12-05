@@ -1,0 +1,40 @@
+name: Build InfinityFree Frontend (dist)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: "Backend API Origin URL (Railway)"
+        required: false
+        default: "https://easyfirms-production.up.railway.app"
+
+jobs:
+  build-dist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build static frontend for InfinityFree (.rf.gd)
+        env:
+          VITE_API_BASE_URL: ${{ github.event.inputs.api_base_url || vars.VITE_API_BASE_URL || 'https://easyfirms-production.up.railway.app' }}
+        run: npm run build
+
+      - name: Upload InfinityFree dist package (including hidden .htaccess)
+        uses: actions/upload-artifact@v4
+        with:
+          name: infinityfree-dist
+          path: dist/
+          include-hidden-files: true
+          retention-days: 30

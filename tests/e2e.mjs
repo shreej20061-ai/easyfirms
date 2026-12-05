@@ -1203,6 +1203,10 @@ async function run() {
   assert.ok(htaccessSrc.includes('RewriteRule ^ index.html [L]'), 'public/.htaccess must route SPA paths to index.html');
   const renderYamlSrc = fs.readFileSync('render.yaml', 'utf8');
   assert.ok(renderYamlSrc.includes('https://easyfirm.rf.gd') && renderYamlSrc.includes('/api/health'));
+  const railwayJsonSrc = JSON.parse(fs.readFileSync('railway.json', 'utf8'));
+  assert.equal(railwayJsonSrc.deploy.healthcheckPath, '/api/health');
+  const ghWorkflowSrc = fs.readFileSync('.github/workflows/build-infinityfree.yml', 'utf8');
+  assert.ok(ghWorkflowSrc.includes('https://easyfirms-production.up.railway.app'));
 
   console.log('ALL E2E + ZERO-LOCAL CLOUD + MULTI-TENANT + SEO + BOOKS + SPLIT DEPLOY ASSERTIONS PASSED!');
 }

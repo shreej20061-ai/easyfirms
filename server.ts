@@ -218,7 +218,21 @@ async function start() {
   }
 
   const PORT = Number(process.env.PORT || 3000);
-  if (process.env.NODE_ENV !== 'production') {
+  const apiOnly = process.env.API_ONLY === 'true' || process.env.BACKEND_ONLY === 'true';
+
+  if (apiOnly) {
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api')) {
+        return next();
+      }
+      return res.status(200).json({
+        ok: true,
+        service: 'EASYFIRMS API',
+        mode: 'api-only',
+        frontend: process.env.PUBLIC_FRONTEND_URL || null,
+      });
+    });
+  } else if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
