@@ -11,6 +11,9 @@ on:
         required: false
         default: "https://easyfirms-production.up.railway.app"
 
+permissions:
+  contents: read
+
 jobs:
   build-dist:
     runs-on: ubuntu-latest
@@ -18,18 +21,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Install dependencies
-        run: npm install --legacy-peer-deps
+      - name: Install dependencies (Bun with npm fallback)
+        run: |
+          bun install || npm install --legacy-peer-deps
 
       - name: Build static frontend for InfinityFree (.rf.gd)
         env:
           VITE_API_BASE_URL: ${{ github.event.inputs.api_base_url || vars.VITE_API_BASE_URL || 'https://easyfirms-production.up.railway.app' }}
-        run: npm run build
+        run: |
+          bun run build || npm run build
+
+      - name: Verify dist output and .htaccess
+        run: |
+          test -f dist/index.html
+          test -f dist/.htaccess
+          ls -la dist/
 
       - name: Upload InfinityFree dist package (including hidden .htaccess)
         uses: actions/upload-artifact@v4
@@ -37,4 +53,5 @@ jobs:
           name: infinityfree-dist
           path: dist/
           include-hidden-files: true
+          if-no-files-found: error
           retention-days: 30
